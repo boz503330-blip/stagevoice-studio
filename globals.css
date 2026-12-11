@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-subtle: #f3f1ec;
+  --border: #e5e1d8;
+  --border-subtle: #eeeae1;
+  --fg: #18181b;
+  --fg-muted: #64625c;
+  --accent: #b45309;
+  --accent-fg: #ffffff;
+  --accent-soft: #fef3c7;
+  --accent-soft-fg: #92400e;
+  --hover: #f3efe6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113;
+    --surface: #18181b;
+    --surface-subtle: #202024;
+    --border: #2c2c32;
+    --border-subtle: #242429;
+    --fg: #f4f4f5;
+    --fg-muted: #a1a1aa;
+    --accent: #d97706;
+    --accent-fg: #ffffff;
+    --accent-soft: #2e2412;
+    --accent-soft-fg: #fbbf24;
+    --hover: #24242a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.word-token {
+  display: inline-block;
+  padding: 0 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.word-token:hover {
+  background-color: var(--hover);
+}
+
+.word-token.selected-word {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.word-token.stress-word {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+}
+
+.word-token.selected-word.stress-word {
+  text-decoration-color: var(--accent-fg);
+}
+
+.pause-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 5px;
+  margin: 0 3px;
+  border-radius: 4px;
+  background-color: var(--accent-soft);
+  color: var(--accent-soft-fg);
+  vertical-align: baseline;
+  user-select: none;
+}
+
+.teleprompter-guide {
+  position: sticky;
+  top: 34%;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed var(--accent);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 10;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
